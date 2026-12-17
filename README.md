@@ -45,7 +45,7 @@ Voraussetzung ist, dass Netz anliegt und der Modus „Batterien aufgeladen halte
 - Nach einem Absturz oder Neustart des Dienstes wird ein offener Modus aus `state.json` wiederhergestellt.
 - Beim Beenden des Dienstes (`SIGTERM`) wird der Modus ebenfalls zurückgesetzt.
 
-## Wichtige Hinweise zum Modus „Batterien aufgeladen halten“
+## Hinweise zum Modus „Batterien aufgeladen halten“
 
 - **Höhere Ladespannung:** Laut Victron-Handbuch (DVCC mit ESS-Assistent) wird in diesem Modus ein fester Solar-Offset von 0,4 V (48-V-System) auf die Ladespannung aufgeschlagen. Bei einem DVCC-Limit von 55,2 V lagen im beobachteten Fall rund 55,6 bis 55,8 V an, also ca. 3,49 V pro Zelle. Für eine seltene Notladung ist das in Ordnung. Dauerhaft sollte der Modus nicht aktiv sein. [Victron-Handbuch zu DVCC](https://www.victronenergy.com/media/pg/Venus_GX/en/dvcc---distributed-voltage-and-current-control.html)
 - **Netzbezug:** Es wird mit dem DVCC-Ladestrom geladen (im Beispiel 50 A, also bis ca. 2,5 kW aus dem Netz plus PV).
@@ -107,7 +107,7 @@ Während des Probelaufs wird 1 bis 2 Minuten aus dem Netz geladen. Mit Strg+C l�
 
 ## Installation
 
-Beide Dateien (`emergency_charge.py`, `install.sh`) auf den Cerbo kopieren, z. B. nach `/data/emergency_charge/`, und dort ausführen:
+Beide Dateien (`emergency_charge.py`, `install.sh`) auf den Cerbo kopieren, z. B. nach `/data`, und dort ausführen:
 
 ```sh
 sh install.sh
@@ -155,4 +155,4 @@ Alle Werte stehen am Anfang von `emergency_charge.py`.
 
 ## Lizenz
 
-Noch festzulegen (z. B. MIT).
+[MIT-Lizenz](LICENSE): Die Nutzung, Änderung und Weitergabe ist frei, auch kommerziell. Es gibt keine Gewährleistung.
