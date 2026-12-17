@@ -99,7 +99,7 @@ läuft wie der Dienst, schaltet aber nichts und schreibt nur Logzeilen.
 Mit einem Probelauf lässt sich der komplette Ablauf prüfen, ohne auf einen echten Alarm zu warten. Dafür werden die Schwellwerte vorübergehend so verändert, dass die Notladung sofort anläuft:
 
 1. Im Script vorübergehend ändern: `START_MIN_CELL_V = 3.5`, `STOP_SOC = 20` und `HOLD_AFTER_FULL_SECONDS = 60`.
-2. Im Startfenster (Standard 08:00 bis 16:00 Uhr, Ortszeit) im Vordergrund starten, nicht als Dienst: `python3 emergency_charge.py`
+2. Im Startfenster (Standard 08:00 bis 16:00 Uhr, Ortszeit) **im Vordergrund starten, nicht als Dienst:** `python3 emergency_charge.py`
 3. Folgendes sollte zu sehen sein:
    - Nach ca. 30 s erscheint „Notladung START …“, und der ESS-Modus springt auf 9 („Batterien aufgeladen halten“).
    - Danach folgt „SOC … erreicht, halte noch 1 min“.
