@@ -48,6 +48,10 @@ Voraussetzung ist, dass Netz anliegt und der Modus „Batterien aufgeladen halte
 ## Hinweise zum Modus „Batterien aufgeladen halten“
 
 - **Höhere Ladespannung:** Laut Victron-Handbuch (DVCC mit ESS-Assistent) wird in diesem Modus ein fester Solar-Offset von 0,4 V (48-V-System) auf die Ladespannung aufgeschlagen. Bei einem DVCC-Limit von 55,2 V lagen im beobachteten Fall rund 55,6 bis 55,8 V an, also ca. 3,49 V pro Zelle. Für eine seltene Notladung ist das in Ordnung. Dauerhaft sollte der Modus nicht aktiv sein. [Victron-Handbuch zu DVCC](https://www.victronenergy.com/media/pg/Venus_GX/en/dvcc---distributed-voltage-and-current-control.html)
+*12.6. DVCC for systems with the ESS Assistant
+A fixed solar offset of 0.4V (value for 48V system, divide by 4 for 12V) is applied when ESS-mode is set to Optimised in combination with the Feed-in excess solar charger power-setting enabled, or when ESS-mode is set to Keep batteries charged.*
+
+
 - **Netzbezug:** Es wird mit dem DVCC-Ladestrom geladen (im Beispiel 50 A, also bis ca. 2,5 kW aus dem Netz plus PV).
 - **Andere Programme:** Alles, was ebenfalls `/Settings/CGwacs/BatteryLife/State` schreibt, kollidiert mit diesem Script.
 
