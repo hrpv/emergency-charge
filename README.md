@@ -43,6 +43,7 @@ Voraussetzung ist, dass Netz anliegt und der Modus „Batterien aufgeladen halte
 - Zeitlimit `MAX_TOTAL_SECONDS` (12 h) für die ganze Notladung, danach `COOLDOWN_SECONDS` (1 h) Pause.
 - Ändern Sie den ESS-Modus während der Notladung selbst, beendet das Script seine Steuerung, ohne etwas zurückzusetzen.
 - Nach einem Absturz oder Neustart des Dienstes wird ein offener Modus aus `state.json` wiederhergestellt.
+  - Ist der ESS-Modus bei der Rückstellung nicht lesbar (z. B. weil D-Bus nach einem Neustart noch nicht bereit ist), bleibt `state.json` erhalten und die Rückstellung wird im nächsten Zyklus wiederholt. Nur ein lesbarer, anderer Modus gilt als externe Änderung.
 - Beim Beenden des Dienstes (`SIGTERM`) wird der Modus ebenfalls zurückgesetzt.
 
 ## Hinweise zum Modus „Batterien aufgeladen halten“
