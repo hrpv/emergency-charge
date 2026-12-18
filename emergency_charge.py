@@ -202,8 +202,13 @@ def clear_state():
 
 
 def restore_original(reason):
+    """Stellt den gespeicherten ESS-Modus wieder her.
+
+    True  = erledigt (oder nichts zu tun)
+    False = später erneut versuchen (State-Datei bleibt erhalten)
+    """
     if not os.path.exists(STATE_FILE):
-        return
+        return True
     try:
         with open(STATE_FILE) as f:
             data = json.load(f)
@@ -211,6 +216,13 @@ def restore_original(reason):
         cur = get_mode()
         if target is None:
             log('Notladung beendet (%s), kein gespeicherter Modus' % reason)
+        elif cur is None:
+            # Modus nicht lesbar (z. B. D-Bus gerade nicht erreichbar): NICHT als externe Änderung
+            # werten, State-Datei behalten und später erneut versuchen.
+            if not getattr(restore_original, 'warned_unreadable', False):
+                log('ESS-Modus nicht lesbar, Rückstellung (%s) wird wiederholt' % reason)
+                restore_original.warned_unreadable = True
+            return False
         elif cur != MODE_KEEP_CHARGED:
             log('Notladung beendet (%s), ESS-Modus wurde extern auf %s geändert, nicht zurückgesetzt' % (
                 reason, cur))
@@ -219,10 +231,13 @@ def restore_original(reason):
         else:
             log('FEHLER: ESS-Modus konnte nicht auf %d zurückgesetzt werden (gespeichert in %s)' % (
                 target, STATE_FILE))
-            return  # State-Datei behalten, nächster Start versucht es erneut
+            return False  # State-Datei behalten, Wiederholung im nächsten Zyklus
         clear_state()
+        restore_original.warned_unreadable = False
+        return True
     except Exception as e:  # noqa
         log('FEHLER beim Wiederherstellen des ESS-Modus: %r' % (e,))
+        return False
 
 
 def main():
@@ -252,6 +267,8 @@ def main():
 
     while True:
         try:
+            if phase is None and os.path.exists(STATE_FILE):
+                restore_original('Wiederholung')  # offene Rückstellung nach einem Fehlschlag
             s = read_state()
             now = time.time()
             alarm = s['bms_alarm'] > 0 or s['vebus_alarm'] > 0
