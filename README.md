@@ -4,7 +4,8 @@ Automatische Notladung für Victron-ESS-Systeme (Cerbo GX, Venus OS), wenn das B
 
 Das Script erkennt den Unterspannungsalarm, schaltet den ESS-Modus auf **„Batterien aufgeladen halten“** (Keep batteries charged), lädt die Batterie voll, hält sie noch einige Stunden und stellt danach den vorherigen Modus wieder her. Genau diesen Ablauf macht man sonst von Hand.
 
-> **Status:** Das Script ist neu. Entstanden und getestet ist es an einer einzelnen Anlage (siehe unten). Der Ablauf (Start, Haltezeit, Rückstellung des Modus) wurde mit einem Probelauf geprüft, der Moduswechsel war im VRM-Portal zu beobachten. Ein echter Alarmfall ist an dieser Anlage seitdem noch nicht aufgetreten. Bitte vor dem Einsatz mit `--status`, `--dry-run` und dem Probelauf prüfen.
+> **Status:** Bitte vor dem Einsatz mit `--status`, `--dry-run` und dem Probelauf prüfen.
+Am 25.12.2026 lief die erste Notladung nach einem echten Alarm vollständig durch: Auslöser war „Low battery“ am Multiplus bei 20 % SOC, vermutlich durch die 48-h-Standby-Abschaltung des Seplos BMS. Nach 4 h 22 min waren 98 % SOC erreicht, nach 3 h Haltezeit wurde der ESS-Modus automatisch zurückgestellt.
 
 ## Hintergrund
 
